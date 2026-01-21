@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "expense": {
+      "title": "Expense",
+      "description": "Represents a single expense record for a user.",
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "description": "The amount of the expense."
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of the expense (e.g., Food, Travel)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the expense."
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "The timestamp when the expense was created."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who this expense belongs to."
+        }
+      },
+      "required": ["amount", "category", "userId", "createdAt"]
+    },
+    "wallet": {
+      "title": "Wallet",
+      "description": "Represents a user's wallet balance.",
+      "type": "object",
+      "properties": {
+        "balance": {
+          "type": "number",
+          "description": "The current balance in the wallet."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who owns this wallet."
+        }
+      },
+      "required": ["balance", "userId"]
+    },
+    "lent": {
+      "title": "Lent",
+      "description": "Represents money lent to someone.",
+      "type": "object",
+      "properties": {
+        "personName": {
+          "type": "string",
+          "description": "The name of the person the money was lent to."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of money lent."
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "The timestamp when the money was lent."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["outstanding", "repaid"],
+          "description": "The status of the lent money."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who lent the money."
+        }
+      },
+      "required": ["personName", "amount", "createdAt", "status", "userId"]
+    },
+    "borrowed": {
+      "title": "Borrowed",
+      "description": "Represents money borrowed from someone.",
+      "type": "object",
+      "properties": {
+        "personName": {
+          "type": "string",
+          "description": "The name of the person the money was borrowed from."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of money borrowed."
+        },
+        "createdAt": {
+          "type": "object",
+          "description": "The timestamp when the money was borrowed."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending_receipt", "outstanding", "repaid"],
+          "description": "The status of the borrowed money."
+        },
+        "userId": {
+          "type": "string",
+          "description": "The ID of the user who borrowed the money."
+        }
+      },
+      "required": ["personName", "amount", "createdAt", "status", "userId"]
+    }
+  },
+  "auth": {
+    "providers": [
+      "email"
+    ]
+  },
+  "firestore": {
+    "/expenses/{expenseId}": {
+      "schema": {
+        "$ref": "#/entities/expense"
+      },
+      "description": "Collection of all expense documents for all users."
+    },
+    "/wallets/{userId}": {
+      "schema": {
+        "$ref": "#/entities/wallet"
+      },
+      "description": "User's wallet document."
+    },
+    "/lent/{lentId}": {
+      "schema": {
+        "$ref": "#/entities/lent"
+      },
+      "description": "Collection of money lent by users."
+    },
+    "/borrowed/{borrowedId}": {
+      "schema": {
+        "$ref": "#/entities/borrowed"
+      },
+      "description": "Collection of money borrowed by users."
+    }
+  }
+}
